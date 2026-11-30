@@ -1,0 +1,7 @@
+Atualização 2.3.3 sobre 2.3.2
+Não executar SQL novo. Preserve config.js.
+Reimplante supabase/functions/pg-users/index.ts com Verify JWT legado desativado (a função valida o token e admin ativo internamente).
+Substitua index.html e app.js no GitHub Pages. Ctrl+F5, logout/login.
+Na aba Usuários clique Testar conexão administrativa. Não altera dados.
+Se falhar: F12 > Network > pg-users, confira OPTIONS e POST, status e mensagem; Supabase > Edge Functions > pg-users > Logs/Invocations. Não compartilhe tokens, senhas, chaves ou corpo da requisição.
+Se a resposta de uma alteração se perder, atualize a lista antes de repetir.
