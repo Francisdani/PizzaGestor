@@ -1,3 +1,6 @@
+# Atualização 2.2.5
+Substitua index.html e app.js; mantenha config.js. Não execute SQL se já estiver na 2.2.4. Confirmações integradas ao tema; exclusões em massa exigem EXCLUIR.
+
 # PizzaGestor Cloud 2.0 alpha
 Protótipo independente; não substitui a edição local 1.23. Use projeto Supabase de teste, sem dados reais.
 1. Crie projeto Supabase. No SQL Editor execute schema.sql uma vez.
@@ -25,3 +28,9 @@ Atualize index.html, app.js e importer.js; preserve config.js. Não há migraç�
 
 ## 2.2.3
 Painel lateral fixo durante a rolagem em telas grandes e recolhível na parte inferior em telas menores. Resumo de itens e total, modalidade e pagamento. Atualize index.html e app.js; mantenha config.js. Nenhum SQL novo.
+
+## v2.2.4
+Execute atualizar_v2.2.4.sql antes de publicar index.html e app.js. Preserve config.js. Seletor de tamanho das pizzas mantém quantidades independentes. Exclusões definitivas somente admin, com confirmação; operações em massa exigem EXCLUIR. Faça backup antes de excluir. Excluir produto remove uma variante, não fotos do Storage nem itens históricos. Exclusão em massa de pedidos abrange todo o banco no status selecionado, não apenas os 200 exibidos.
+
+## v2.3 — personalizações
+Execute atualizar_v2.3.sql após as migrações anteriores. Publique index.html e app.js; preserve config.js. O botão Personalizar e adicionar cria uma linha independente; não é necessário preencher a quantidade normal do cartão. Meio a meio cobra o sabor mais caro; borda e adicionais são cobrados por unidade do produto. Remova a linha personalizada no resumo para refazê-la. Adicionais usam a descrição como categoria de aplicação; bordas são exclusivas de pizzas. Não há alteração de pedidos antigos. Teste no Supabase antes de usar em produção.
