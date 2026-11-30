@@ -22,3 +22,6 @@ Corrige colisão global de const norm entre importer.js e app.js. Login bloqueia
 
 ## 2.2.2
 Atualize index.html, app.js e importer.js; preserve config.js. Não há migração SQL nova. Login sem formulário HTML, com botão e Enter tratados por JS. Parâmetros antigos da URL são removidos na inicialização; isso não apaga histórico ou logs anteriores. Troque senhas expostas. Abas por perfil, com filtros locais de status sobre a consulta existente (até 200 pedidos para admin/balcão). A aba cozinha do admin oculta dados comerciais na interface; as permissões do banco permanecem inalteradas. Tema e importação preservados. Testes reais de navegador/Supabase pendentes.
+
+## 2.2.3
+Painel lateral fixo durante a rolagem em telas grandes e recolhível na parte inferior em telas menores. Resumo de itens e total, modalidade e pagamento. Atualize index.html e app.js; mantenha config.js. Nenhum SQL novo.
