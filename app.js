@@ -54,7 +54,13 @@ async function staffAction(body){
  try{
  const {data:{session},error}=await client.auth.getSession();if(error||!session)throw Error('Sessão inválida. Entre novamente.');
  const cfg=window.PIZZA_CONFIG, endpoint=new URL('/functions/v1/pg-users',cfg.url);
- let response;try{response=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:String(cfg.key).trim(),'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error'});}catch(e){throw Error('Sem resposta HTTP de pg-users ('+e.name+'). Verifique Network/OPTIONS e Logs da função. A operação pode ter sido executada; atualize a lista antes de tentar novamente.');}
+ if(body.action==='health'){
+ let probe;try{probe=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});}catch(e){throw Error('Etapa 1: GET público sem resposta acessível. Abra '+endpoint.href+' em outra aba e confira Invocations/Logs. '+e.name);}
+ if(!probe.ok)throw Error('Etapa 1: GET HTTP '+probe.status);
+ const info=await probe.json();if(info.version!=='2.3.4')throw Error('Edge Function antiga: '+String(info.version||'desconhecida')+'. Reimplante o código.');
+ feedback.textContent='Etapa 1 OK; verificando POST autenticado…';
+ }
+ let response;try{response=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:String(cfg.key).trim(),'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error'});}catch(e){throw Error((body.action==='health'?'Etapa 2: GET OK, POST sem resposta acessível. Confira OPTIONS e POST no Network. ':'Sem resposta HTTP; atualize a lista antes de repetir a operação. ')+e.name);}
  let data;try{data=await response.json()}catch{throw Error('pg-users retornou resposta não JSON (HTTP '+response.status+'). Confira a implantação e os logs.');}
  if(!response.ok||!data?.ok)throw Error((data?.error||'Resposta inesperada de pg-users')+' (HTTP '+response.status+')');
  feedback.textContent=body.action==='health'?'Conexão e autorização administrativa confirmadas.':'Operação concluída.';
