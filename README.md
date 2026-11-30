@@ -13,3 +13,12 @@ Preserve seu config.js já configurado. Execute schema.sql novamente (não apaga
 
 ## 2.1 — tema e cardápio
 Atualize index.html e app.js no GitHub. Preserve config.js. Não é necessário executar SQL novamente: o banco permanece igual. Tema persistido por navegador; mensagem de credenciais simplificada. Cardápio agrupado por categoria e nome, filtro e busca sem acentos, edição de preço preenchendo formulário existente. Alterar nome/categoria/tamanho no formulário cria outra variante. Importação Excel e fotos permanecem pendentes. Desenvolvimento local suspenso. Teste com dados fictícios.
+
+## v2.2
+Execute atualizar_v2.2.sql no SQL Editor antes de publicar index.html, app.js e importer.js. Preserve config.js. Em instalação nova execute schema.sql primeiro. Importação XLS/XLSX até 5 MB e 3000 variantes, transação única, atualização por nome/categoria/tamanho exatos. Adicionais do Excel usam descrição como tamanho para distinguir aplicações. Fotos públicas de cardápio (não envie dados pessoais), JPG/PNG/WebP até 2 MB, compartilhadas entre tamanhos existentes. Remover/substituir foto desvincula a imagem, mas não apaga o objeto antigo do Storage; limpeza manual por administrador. Não há sincronização com edição local.
+
+## v2.2.1
+Corrige colisão global de const norm entre importer.js e app.js. Login bloqueia envio nativo e campos não têm name. Publique index.html, app.js e importer.js juntos, preserve config.js. Execute atualizar_v2.2.sql se ainda não aplicado. Troque senha se exposta na URL. Teste em janela anônima.
+
+## 2.2.2
+Atualize index.html, app.js e importer.js; preserve config.js. Não há migração SQL nova. Login sem formulário HTML, com botão e Enter tratados por JS. Parâmetros antigos da URL são removidos na inicialização; isso não apaga histórico ou logs anteriores. Troque senhas expostas. Abas por perfil, com filtros locais de status sobre a consulta existente (até 200 pedidos para admin/balcão). A aba cozinha do admin oculta dados comerciais na interface; as permissões do banco permanecem inalteradas. Tema e importação preservados. Testes reais de navegador/Supabase pendentes.
