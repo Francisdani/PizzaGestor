@@ -3,7 +3,7 @@
 // dados de clientes, pedidos, backups, respostas RPC ou páginas autenticadas.
 const scope=new URL(self.registration.scope);
 const prefix='pizzagestor-offline:'+scope.pathname+':';
-const cacheName=prefix+'2.9.5';
+const cacheName=prefix+'3.0';
 const offlineUrl=new URL('offline.html',scope).href;
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(cacheName);await cache.add(new Request(offlineUrl,{cache:'reload'}));})());
