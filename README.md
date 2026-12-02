@@ -40,3 +40,12 @@ Execute atualizar_v2.3.1.sql no SQL Editor. No painel Supabase, Edge Functions >
 
 ## Atualização 2.3.2
 Execute atualizar_v2.3.2.sql. Reimplante pg-users/index.ts na Edge Function existente. Nas configurações da função, desative Verify JWT (verificação legada do gateway); a própria função continua exigindo token válido via auth.getUser e perfil admin ativo antes de qualquer operação. Não publique chaves administrativas. Substitua index.html e app.js, preserve config.js. Faça logout/login e teste. Se falhar, copie a mensagem HTTP exibida na aba Usuários, sem tokens ou senhas. A aba Cardápio tem pesquisa e filtro próprios e fotos em coluna fixa. Nenhum dado é excluído pela migração.
+
+### v2.9.2
+Consulte LEIA_v2.9.2.txt para atualizar a partir da v2.9.1. Auditoria por tipo, registro de acessos autenticados e exclusão administrativa de cadastros.
+
+## v2.9.3
+Backups automáticos via Supabase Cron, desativados por padrão. Execute atualizar_v2.9.3.sql e ativar_cron_v2.9.3.sql; veja LEIA_v2.9.3.txt.
+
+### v2.9.4 — Segurança e desempenho
+Consulte LEIA_v2.9.4.txt. Execute atualizar_v2.9.4.sql e publique index.html/app.js. A nova RPC pg_orders_view restringe dados por aba, separa histórico de pedidos ativos e substitui a antiga pg_list_orders. Escritores legados não são mais diretamente acessíveis a authenticated; pg_order_v25 permanece como entrada autorizada. O agendamento de backups não muda. A interface evita renderizações repetidas e mantém aviso de dados desatualizados na perda de conexão.
